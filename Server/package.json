@@ -1,0 +1,12 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "\"Its a backend of greatbot which  will handle the operations and store and fetch data from database\"",
+  "license": "ISC",
+  "author": "Afaq Ahmad",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run start"
+  }
+}

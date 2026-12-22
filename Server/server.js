@@ -4,6 +4,7 @@ import cors from 'cors';
 import "dotenv/config";
 import {errorHandler} from './Data/assets.js'
 import { ConnectDB } from './Config/db.js';
+import authRouter from './Routes/authRoutes.js';
 
 const app = express();
 
@@ -18,6 +19,8 @@ ConnectDB()
 app.get('/', (req, res) => {
     res.send("server is live ")
 })
+
+app.use("/api/auht",authRouter);
 
 const port = process.env.PORT || 3000
 app.listen(port, () => {

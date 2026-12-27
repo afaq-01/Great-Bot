@@ -5,6 +5,7 @@ import "dotenv/config";
 import {errorHandler} from './Data/assets.js'
 import { ConnectDB } from './Config/db.js';
 import authRouter from './Routes/authRoutes.js';
+import botRouter from './Routes/botRoutes.js';
 
 const app = express();
 
@@ -21,6 +22,8 @@ app.get('/', (req, res) => {
 })
 
 app.use("/api/auht",authRouter);
+app.use("/api/bots",botRouter);
+
 
 const port = process.env.PORT || 3000
 app.listen(port, () => {

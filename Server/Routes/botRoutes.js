@@ -11,4 +11,4 @@ botRouter.post('/', createBot);
 botRouter.get('/:id', getBot);
 botRouter.delete('/:id', deleteBot);
 
-export dafault botRouter;
+export default botRouter;

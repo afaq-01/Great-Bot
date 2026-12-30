@@ -17,15 +17,19 @@ export const getBot = async (req, res) => {
 
 //Create a new bot with given sitting
 export const createBot = async (req, res) => {
-    const bot = await Bot.create({ userId: req.user._id, ...req.body })
+    const { userId, ...body } = req.body;
+    const bot = await Bot.create({ userId: req.user._id, body })
     res.json({ bot })
 
 }
 
 //Delete a bot and its chathistory
 export const deleteBot = async (req, res) => {
-    const deleted = await Bot.findOneAndDelete({ _id: req.params.id, userId: req.user._id });
-    if (!deleted) return res.status(404.).json({ error: "Bot not found" });
     await ChatSession.deleteMany({ botId: req.params.id, userId: req.user._id })
+    const deleted = await Bot.findOneAndDelete({ _id: req.params.id, userId: req.user._id });
+
+    if (!deleted) return res.status(404.).json({ error: "Bot not found" });
+
+    res.json({ ok: true })
 
 }

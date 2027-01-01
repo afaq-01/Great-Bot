@@ -1,2 +1,7 @@
-.env
-node_modules
+# Environment variables
+Server/.env
+Server/.env.*
+!Server/.env.example
+
+# Dependencies
+node_modules/

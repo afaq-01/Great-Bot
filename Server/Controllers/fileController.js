@@ -26,9 +26,18 @@ export const downloadFiles = async (req, res) => {
     res.set({
         "Content-Type": fileRecord.miniType || "Application/octet-stream",
         "Content-lenght": buffer.lenght,
-        "Content-Disposition":BuildContentDisposition(downloadLoadName,inline),
-        "X-Content-type-Option":"nosniff"
-    })
+        "Content-Disposition": BuildContentDisposition(downloadLoadName, inline),
+        "X-Content-type-Option": "nosniff",
+    }).send(buffer)
+}
 
+//Delete a saved file by id 
+
+export const deleteFile = async (req, res) => {
+
+    const fileRecord = await FileRecord.findOne({ _id: req.params.id, userId: req.user._id });
+    if (!fileRecord) return res.status(404).josn({ error: "File not found" })
+
+    const buffer = await readPrivateFiles(fileRecord);
 
 }

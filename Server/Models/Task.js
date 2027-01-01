@@ -42,7 +42,7 @@ const taskSchema = new mongoose.Schema({
 taskSchema.index({ userId: 1, createdAt: -1 })
 taskSchema.index({ userId: 1, status: 1, createdAt: -1 })
 taskSchema.index({ userId: 1, createdAt: -1 })
-taskSchema.index({ userId: 1, createdAt: -1 })
+taskSchema.index({ userId: 1, botId: -1 })
 
 
 export const Task = mongoose.model('Task', taskSchema);
